@@ -1,0 +1,158 @@
+:root {
+  color-scheme: light;
+  font-family: Arial, Helvetica, sans-serif;
+  background: #f4f6f8;
+  color: #1f2933;
+}
+
+body {
+  margin: 0;
+}
+
+a {
+  color: #0b5cad;
+}
+
+.shell {
+  width: min(980px, calc(100% - 32px));
+  margin: 32px auto;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+
+.user-summary,
+.post-user {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.panel,
+.post {
+  background: #ffffff;
+  border: 1px solid #d9e2ec;
+  border-radius: 8px;
+  padding: 20px;
+  margin-bottom: 18px;
+}
+
+.auth-panel {
+  max-width: 420px;
+  margin: 64px auto;
+}
+
+.form {
+  display: grid;
+  gap: 14px;
+}
+
+.inline-form {
+  grid-template-columns: repeat(2, minmax(0, 1fr)) auto;
+  align-items: end;
+}
+
+label {
+  display: grid;
+  gap: 6px;
+  font-weight: 700;
+}
+
+input,
+textarea,
+button,
+.button-link {
+  border-radius: 6px;
+  font: inherit;
+}
+
+input,
+textarea {
+  border: 1px solid #bcccdc;
+  padding: 10px;
+}
+
+button,
+.button-link {
+  border: 0;
+  background: #0b5cad;
+  color: #ffffff;
+  cursor: pointer;
+  padding: 10px 14px;
+  text-align: center;
+  text-decoration: none;
+}
+
+.error {
+  background: #fff3f3;
+  border: 1px solid #f5b5b5;
+  color: #9b1c1c;
+  padding: 10px;
+  border-radius: 6px;
+}
+
+.avatar {
+  width: 120px;
+  height: 120px;
+  object-fit: cover;
+  border: 1px solid #d9e2ec;
+}
+
+.avatar.small {
+  width: 56px;
+  height: 56px;
+}
+
+.feed h2 {
+  margin-top: 28px;
+}
+
+.post h3 {
+  margin-bottom: 8px;
+}
+
+.post-image {
+  display: block;
+  max-width: min(100%, 640px);
+  max-height: 360px;
+  object-fit: contain;
+  border: 1px solid #d9e2ec;
+  margin-top: 12px;
+}
+
+.post-list {
+  display: grid;
+  gap: 12px;
+}
+
+.post-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  border-bottom: 1px solid #e4e7eb;
+  padding-bottom: 12px;
+}
+
+time {
+  display: block;
+  color: #52606d;
+  font-size: 0.9rem;
+  margin-top: 4px;
+}
+
+@media (max-width: 720px) {
+  .inline-form {
+    grid-template-columns: 1fr;
+  }
+
+  .topbar,
+  .post-row {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}

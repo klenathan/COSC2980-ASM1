@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Edit Post{% endblock %}
+{% block content %}
+<header class="topbar">
+  <a href="{{ url_for('user_page') }}">User Page</a>
+  <a href="{{ url_for('logout') }}">Logout</a>
+</header>
+
+<section class="panel">
+  <h1>Edit Post</h1>
+  {% if error %}<p class="error">{{ error }}</p>{% endif %}
+  <form method="post" enctype="multipart/form-data" class="form">
+    <label>Subject <input type="text" name="subject" value="{{ post.subject }}" required></label>
+    <label>Message Text <textarea name="message_text" rows="5">{{ post.message_text }}</textarea></label>
+    {% if post.image_blob %}
+      <img class="post-image" src="{{ url_for('image', object_name=post.image_blob) }}" alt="{{ post.subject }}">
+    {% endif %}
+    <label>Replacement Image <input type="file" name="image" accept="image/png,image/jpeg,image/gif,image/webp"></label>
+    <button type="submit">Update</button>
+  </form>
+</section>
+{% endblock %}

@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% block title %}Register{% endblock %}
+{% block content %}
+<section class="panel auth-panel">
+  <h1>Register</h1>
+  {% if error %}<p class="error">{{ error }}</p>{% endif %}
+  <form method="post" enctype="multipart/form-data" class="form">
+    <label>ID <input type="text" name="id" required></label>
+    <label>Username <input type="text" name="user_name" required></label>
+    <label>Password <input type="password" name="password" required></label>
+    <label>User Image <input type="file" name="user_image" accept="image/png,image/jpeg,image/gif,image/webp"></label>
+    <button type="submit">Register</button>
+  </form>
+  <p><a href="{{ url_for('login') }}">Back to login</a></p>
+</section>
+{% endblock %}

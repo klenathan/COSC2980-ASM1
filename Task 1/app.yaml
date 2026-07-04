@@ -1,0 +1,9 @@
+runtime: python312
+
+entrypoint: gunicorn -b :$PORT main:app
+
+env_variables:
+  GCP_PROJECT_ID: "project-aa091189-b8ad-4129-a2a"
+  DATASTORE_DATABASE_ID: "rmit-cloud-computing-database"
+  GCS_BUCKET_NAME: "CHANGE_ME_TASK1_BUCKET"
+  FLASK_SECRET_KEY: "CHANGE_ME_BEFORE_DEPLOY"

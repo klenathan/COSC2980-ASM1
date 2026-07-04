@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block title %}User Page{% endblock %}
+{% block content %}
+<header class="topbar">
+  <a href="{{ url_for('forum') }}">Forum</a>
+  <a href="{{ url_for('logout') }}">Logout</a>
+</header>
+
+<section class="panel">
+  <h1>{{ user.user_name }}</h1>
+  {% if error %}<p class="error">{{ error }}</p>{% endif %}
+  <form method="post" action="{{ url_for('change_password') }}" class="form inline-form">
+    <label>Old Password <input type="password" name="old_password" required></label>
+    <label>New Password <input type="password" name="new_password" required></label>
+    <button type="submit">Change</button>
+  </form>
+</section>
+
+<section class="panel">
+  <h2>Your Posts</h2>
+  <div class="post-list">
+    {% for post in posts %}
+      <div class="post-row">
+        <div>
+          <strong>{{ post.subject }}</strong>
+          <time>{{ post.updated_at.strftime("%Y-%m-%d %H:%M:%S") if post.updated_at else "" }}</time>
+        </div>
+        <a class="button-link" href="{{ url_for('edit_post', post_id=post_id(post)) }}">Edit</a>
+      </div>
+    {% else %}
+      <p>You have not posted anything yet.</p>
+    {% endfor %}
+  </div>
+</section>
+{% endblock %}
